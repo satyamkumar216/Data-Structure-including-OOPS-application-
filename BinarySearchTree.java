@@ -1,28 +1,12 @@
 package DataStructure;
 
-public class BinarySearchTree extends  BinaryNode {
-    public class Node {
-        private int value;
-        private Node left;
-        private Node right;
-        private int height;
-
-        public Node(int value) {
-            this.value = value;
-        }
-
-        public int getValue() {
-            return value;
-        }
-    }
-
-    private Node root;
+public class BinarySearchTree  {
+    private BinaryNode root;
 
     public BinarySearchTree() {
-
     }
 
-    public int height(Node node) {
+    public int height(BinaryNode node) {
         if (node == null) {
             return -1;
         }
@@ -33,22 +17,21 @@ public class BinarySearchTree extends  BinaryNode {
         return root == null;
     }
 
-    public void insert(int value) {
-        root = insert(value, root);
+    // PUBLIC INSERT: The method you call from your main file
+    public void insert(int data) {
+        root = insert(data, root);
     }
 
-    private Node insert(int value, Node node) {
+    // PRIVATE INSERT: The recursive engine that does the actual work
+    private BinaryNode insert(int data, BinaryNode node) {
         if (node == null) {
-            node = new Node(value);
-            return node;
+            return new BinaryNode(data);
         }
 
-        if (value < node.value) {
-            node.left = insert(value, node.left);
-        }
-
-        if (value > node.value) {
-            node.right = insert(value, node.right);
+        if (data < node.data) {
+            node.left = insert(data, node.left);
+        } else if (data > node.data) {
+            node.right = insert(data, node.right);
         }
 
         node.height = Math.max(height(node.left), height(node.right)) + 1;
@@ -69,9 +52,7 @@ public class BinarySearchTree extends  BinaryNode {
         if (start >= end) {
             return;
         }
-
         int mid = (start + end) / 2;
-
         this.insert(nums[mid]);
         populatedSorted(nums, start, mid);
         populatedSorted(nums, mid + 1, end);
@@ -81,7 +62,7 @@ public class BinarySearchTree extends  BinaryNode {
         return balanced(root);
     }
 
-    private boolean balanced(Node node) {
+    private boolean balanced(BinaryNode node) {
         if (node == null) {
             return true;
         }
@@ -92,13 +73,16 @@ public class BinarySearchTree extends  BinaryNode {
         display(this.root, "Root Node: ");
     }
 
-    private void display(Node node, String details) {
+    private void display(BinaryNode node, String details) {
         if (node == null) {
             return;
         }
-        System.out.println(details + node.value);
-        display(node.left, "Left child of " + node.value + " : ");
-        display(node.right, "Right child of " + node.value + " : ");
+        System.out.println(details + node.data);
+        display(node.left, "Left child of " + node.data + " : ");
+        display(node.right, "Right child of " + node.data + " : ");
+
+
+        System.out.println(" this is in tree branch ");
     }
 
 }
